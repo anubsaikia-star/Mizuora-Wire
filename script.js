@@ -42,7 +42,7 @@
           </div>
           <div class="featured-body">
             <time class="date" datetime="${esc(p.date)}">${fmt(p.date)}</time>
-            <a class="card" href="post.html?id=${encodeURIComponent(p.id)}">
+            <a class="card" href="post-${p.id}.html">
               <span class="tag" data-t="${esc(p.tag)}">${esc(p.tag)}</span>
               <h2>${esc(p.title)}</h2>
               <p>${esc(p.excerpt)}</p>
@@ -53,7 +53,7 @@
       }
       return `
         <div class="entry"><time class="date" datetime="${esc(p.date)}">${fmt(p.date)}</time>
-        <a class="card" href="post.html?id=${encodeURIComponent(p.id)}">
+        <a class="card" href="post-${p.id}.html">
           ${p.image ? `<img class="thumb" src="${esc(p.image)}" alt="" loading="lazy">` : ''}
           <span class="tag" data-t="${esc(p.tag)}">${esc(p.tag)}</span>
           <h2>${esc(p.title)}</h2><p>${esc(p.excerpt)}</p><span class="more">Read more</span>
@@ -74,7 +74,7 @@
     const id = new URLSearchParams(location.search).get('id') || location.hash.slice(1);
     const i = posts.findIndex(p => p.id === id), p = posts[i], box = $('#post');
     if (!p) { box.innerHTML = '<p class="empty">Post not found. <a href="index.html">Back to all updates</a></p>'; return; }
-    const url = location.origin + '/post.html?id=' + encodeURIComponent(p.id);
+    const url = location.origin + '/post-' + p.id + '.html';
     document.title = p.title + ' – Mizuora Wire';
     setMeta('meta[name=description]', p.excerpt); setMeta('[property="og:title"]', p.title);
     setMeta('[property="og:description]', p.excerpt); setMeta('[property="og:url"]', url);
@@ -88,7 +88,7 @@
       ${body(p.content)}
       ${p.link ? `<a class="ext" href="${esc(p.link)}" rel="noopener" target="_blank">Visit link</a>` : ''}`;
     const n = posts[i - 1], o = posts[i + 1];
-    $('#pn').innerHTML = (o ? `<a href="post.html?id=${encodeURIComponent(o.id)}">Older: ${esc(o.title)}</a>` : '<span></span>') +
-      (n ? `<a href="post.html?id=${encodeURIComponent(n.id)}" style="text-align:right">Newer: ${esc(n.title)}</a>` : '');
+    $('#pn').innerHTML = (o ? `<a href="post-${o.id}.html">Older: ${esc(o.title)}</a>` : '<span></span>') +
+  (n ? `<a href="post-${n.id}.html" style="text-align:right">Newer: ${esc(n.title)}</a>` : '');
   }
 })();
